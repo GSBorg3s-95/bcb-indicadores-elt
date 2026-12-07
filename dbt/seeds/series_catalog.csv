@@ -1,0 +1,6 @@
+series_code,slug,series_name,unit,frequency
+432,selic_meta,Meta da taxa Selic definida pelo Copom,% a.a.,D
+12,cdi,Taxa DI (CDI) diária,% a.d.,D
+1,dolar_venda,"Dólar comercial (venda), PTAX",R$/US$,D
+433,ipca,"IPCA, variação mensal",% a.m.,M
+189,igpm,"IGP-M, variação mensal",% a.m.,M

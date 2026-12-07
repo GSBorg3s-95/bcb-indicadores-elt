@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_bcb__observations
+    description: Observações tipadas e enriquecidas com o catálogo de séries.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: ["series_code", "ref_date"]
+    columns:
+      - name: series_slug
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["selic_meta", "cdi", "dolar_venda", "ipca", "igpm"]

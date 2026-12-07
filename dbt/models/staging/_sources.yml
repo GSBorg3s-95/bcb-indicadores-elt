@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bcb_raw
+    description: Camada raw carregada pelo Extract & Load (Python) a partir da API SGS do Banco Central.
+    schema: raw
+    tables:
+      - name: sgs_observations
+        description: Uma linha por série e data de referência. Upsert idempotente.
+        loaded_at_field: _loaded_at
+        config:
+          freshness:
+            warn_after: {count: 3, period: day}
+            error_after: {count: 7, period: day}
+        columns:
+          - name: series_code
+            data_tests: [not_null]
+          - name: ref_date
+            data_tests: [not_null]
+          - name: value
+            data_tests: [not_null]

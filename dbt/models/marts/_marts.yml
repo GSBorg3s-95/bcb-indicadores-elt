@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_indicadores_mensais
+    description: >
+      Painel mensal com Selic, CDI, IPCA, IGP-M, dólar e juro real ex-post em 12 meses.
+      Acumulados de 12 meses só são calculados quando a janela está completa.
+    columns:
+      - name: ref_month
+        description: Primeiro dia do mês de referência.
+        data_tests: [unique, not_null, no_month_gaps]
+      - name: selic_meta_aa
+        data_tests:
+          - accepted_range: {arguments: {min_value: 1, max_value: 30}}
+      - name: ipca_mes_pct
+        data_tests:
+          - accepted_range: {arguments: {min_value: -3, max_value: 5}}
+      - name: dolar_medio
+        data_tests:
+          - accepted_range: {arguments: {min_value: 1, max_value: 15}}
+      - name: juro_real_12m_pct
+        description: "((1 + CDI 12m) / (1 + IPCA 12m) - 1) * 100"
+
+  - name: fct_cambio_diario
+    description: Dólar PTAX diário com variação e média móvel de 21 pregões (incremental).
+    columns:
+      - name: ref_date
+        data_tests: [unique, not_null]
+      - name: dolar_venda
+        data_tests:
+          - not_null
+          - accepted_range: {arguments: {min_value: 1, max_value: 15}}

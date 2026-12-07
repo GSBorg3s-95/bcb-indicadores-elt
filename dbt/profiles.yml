@@ -1,0 +1,7 @@
+bcb_indicadores:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BCB_DUCKDB_PATH', '../data/bcb.duckdb') }}"
+      threads: 4
