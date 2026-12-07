@@ -19,6 +19,8 @@ a coleta, garante a qualidade e entrega tabelas prontas para Power BI.
 
 ## Arquitetura
 
+<p align="center"><img src="docs/arquitetura.png" width="540" alt="Fluxo do projeto"></p>
+
 ```mermaid
 flowchart LR
     API[API SGS<br/>Banco Central] -->|Python: retry, chunking,<br/>watermark incremental| RAW[(DuckDB<br/>raw.sgs_observations)]
